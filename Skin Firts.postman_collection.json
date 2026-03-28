@@ -1,0 +1,794 @@
+{
+  "info": {
+    "_postman_id": "6a4bb09e-0238-46a6-9593-28ce7b3e1ca0",
+    "name": "Skin Firts",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "39407849"
+  },
+  "item": [
+    {
+      "name": "Find next appointment number",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:3000/appointment/next-number/doctorId?doctorId=DOC-002&date=2026-04-10",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "appointment",
+            "next-number",
+            "doctorId"
+          ],
+          "query": [
+            {
+              "key": "doctorId",
+              "value": "DOC-002"
+            },
+            {
+              "key": "date",
+              "value": "2026-04-10",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Appointment",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"patient_id\": \"PAT001\",\r\n  \"patient_name\": \"Nadil Perera\",\r\n  \"patient_email\": \"nadil@example.com\",\r\n  \"patient_phone\": \"0771234567\",\r\n  \"doctor_id\": \"DOC-002\",\r\n  \"doctor_name\": \"Dr. Silva\",\r\n  \"doctor_specialty\": \"Cardiologist\",\r\n  \"appointmentDate\": \"2026-03-27\",\r\n  \"notes\": \"Regular checkup\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/create/appointment",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "create",
+            "appointment"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "FindAll Appointment DoctorID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjczMmNhOTY3MTNiMWRkMTcyMzg1MDg0Y2U5ZjQzODFhZDAwY2VjZTQiLCJ0eXAiOiJKV1QifQ.eyJyb2xlcyI6WyJhZG1pbiJdLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vc2tpbi1maXJ0cyIsImF1ZCI6InNraW4tZmlydHMiLCJhdXRoX3RpbWUiOjE3NzMwMzgxMjcsInVzZXJfaWQiOiJzeHpxMjJFRm9wTlhhTW1qRVpwUVRtZE05aTEyIiwic3ViIjoic3h6cTIyRUZvcE5YYU1takVacFFUbWRNOWkxMiIsImlhdCI6MTc3NDM3MjQ1NiwiZXhwIjoxNzc0Mzc2MDU2LCJlbWFpbCI6Im5hZGlsQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJlbWFpbCI6WyJuYWRpbEBnbWFpbC5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJwYXNzd29yZCJ9fQ.2HdWQnxsHnkUaLQQOwvYiSHXZrxjDTCvHHuQ2I-6MgZDhI6mPGBAiPPhcGgyiOwOGFyLC0yud7Zr2Ts29QSZ56z7vuwO7coHmpbTPxukCJCYrHbwaT_a6ZTXYfB5KRrUgs0uTxTzVKWujxuS15rQzmgb2eXsOiEUG7J1FkKHmoBEBkePJSFV6fSSTDhZ9PgCAUcGorixaNZeehaoX2s0Ija6zNgoPBIRCDCfWwuYRxkimBx2Tdf-uAmGSweGo3ehmGk2p9XHJ1vEi4AB0u2_SIzpGjFxueIIpd7woqzVzgfdN5ZmSixH1lrbzjNeG6FAgmlHQ7OOxH55PYP7IKS7ZA",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:3000/findAll/appointments/doctor?doctorId=DOC-002&page&limit",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "findAll",
+            "appointments",
+            "doctor"
+          ],
+          "query": [
+            {
+              "key": "doctorId",
+              "value": "DOC-002"
+            },
+            {
+              "key": "page",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "limit",
+              "value": null,
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Find Appointment using ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:3000/appointments/id/appointmentId?appointmentId=APP-015",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "appointments",
+            "id",
+            "appointmentId"
+          ],
+          "query": [
+            {
+              "key": "appointmentId",
+              "value": "APP-015",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CreateFocus",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjczMmNhOTY3MTNiMWRkMTcyMzg1MDg0Y2U5ZjQzODFhZDAwY2VjZTQiLCJ0eXAiOiJKV1QifQ.eyJyb2xlcyI6WyJhZG1pbiJdLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vc2tpbi1maXJ0cyIsImF1ZCI6InNraW4tZmlydHMiLCJhdXRoX3RpbWUiOjE3NzMwMzgxMjcsInVzZXJfaWQiOiJzeHpxMjJFRm9wTlhhTW1qRVpwUVRtZE05aTEyIiwic3ViIjoic3h6cTIyRUZvcE5YYU1takVacFFUbWRNOWkxMiIsImlhdCI6MTc3NDE1NDA5MiwiZXhwIjoxNzc0MTU3NjkyLCJlbWFpbCI6Im5hZGlsQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJlbWFpbCI6WyJuYWRpbEBnbWFpbC5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJwYXNzd29yZCJ9fQ.IsYcrX7o9bum5cO2wRF_t6DunNRmvTj1XlqRScLkWDugd9CuvJADPdVLvTIQduoV-sG5YQsT4S8xFCPTox3TCZUwAaB5aB2mPlf1By2LtUw5qIXI01kOsypn1UreUm5wlOfPj3J3DwhADRmuz8bs0JdSKmJeS9Tpvrm3cSuoL42_M90Nb6oxaIabhw9yDYj5kS319dvUHthSEQUKkY0dnVVdJye5rLhegflYUOM7ZKpg4qywRzhoszYTUz6yeYJneknFbl8jIFCH7vCRjBuG8LljZXvBqbRFerjWhXMVVTTH9JOvy55a-0e6lU1_9v1Fie3fhwmqJcTW4C7DG7_JRg",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:3000/focus?focus=Teeth",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "focus"
+          ],
+          "query": [
+            {
+              "key": "focus",
+              "value": "Teeth",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "findAll focus",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:3000/findAll/focus",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "findAll",
+            "focus"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "findAll doctors by focus",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:3000/findAll/doctors/focus?focus=Heart",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "findAll",
+            "doctors",
+            "focus"
+          ],
+          "query": [
+            {
+              "key": "focus",
+              "value": "Heart",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "upload image",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjczMmNhOTY3MTNiMWRkMTcyMzg1MDg0Y2U5ZjQzODFhZDAwY2VjZTQiLCJ0eXAiOiJKV1QifQ.eyJyb2xlcyI6WyJhZG1pbiJdLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vc2tpbi1maXJ0cyIsImF1ZCI6InNraW4tZmlydHMiLCJhdXRoX3RpbWUiOjE3NzMwMzgxMjcsInVzZXJfaWQiOiJzeHpxMjJFRm9wTlhhTW1qRVpwUVRtZE05aTEyIiwic3ViIjoic3h6cTIyRUZvcE5YYU1takVacFFUbWRNOWkxMiIsImlhdCI6MTc3NDE2MDYwOSwiZXhwIjoxNzc0MTY0MjA5LCJlbWFpbCI6Im5hZGlsQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJlbWFpbCI6WyJuYWRpbEBnbWFpbC5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJwYXNzd29yZCJ9fQ.pJvM3f7rn6tH27Isd2jP5FQZQbwJm1Kzng9Rld3x-xViO27pn7mZ2mWUilKJeAv26zM_28B5Flb864y6qnqIpzZ6V-PVVk-85lPhyxq5Sjo-dCOZIZ7WcC-wGqMfQ0AEuWnnxhtCnmAn4JX5YxkQQCnxZ5RryCqNp6qT42BOgnk5f_GMh04xONzQxVAwo3_Wi8PvPlbVtzic2Qd0KlTE0iZBqGniJkVOIaP2Yni4X6ZHAszuJQzRZAFsbtw6O1AUGz9oNhUmCuU30kjqv_oc0r3CVJqYyHPteAQDQP57GqoLlyZQwhQ6necZqcX3W_DHluMfyENU79HEaFPwy1Lcpw",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "image",
+              "type": "file",
+              "uuid": "2ee568f7-ffb6-4fec-a525-1212d246cd70",
+              "src": "/D:/Wallpapers/wallpapers/3132897.jpg"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/upload/image",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "upload",
+            "image"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Medicines",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjczMmNhOTY3MTNiMWRkMTcyMzg1MDg0Y2U5ZjQzODFhZDAwY2VjZTQiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiU2FtYW4gQ2hhbmRhbmEiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vc2tpbi1maXJ0cyIsImF1ZCI6InNraW4tZmlydHMiLCJhdXRoX3RpbWUiOjE3NjUwOTQwNzksInVzZXJfaWQiOiJtMEVmdE1XSHJjUVhxNUFManVXQVk4aHBNVjQyIiwic3ViIjoibTBFZnRNV0hyY1FYcTVBTGp1V0FZOGhwTVY0MiIsImlhdCI6MTc3NDE3MTgzMiwiZXhwIjoxNzc0MTc1NDMyLCJlbWFpbCI6InNhbWFuQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJlbWFpbCI6WyJzYW1hbkBnbWFpbC5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJwYXNzd29yZCJ9fQ.5v7m1lyZ0LxAszPqarXP0EKufI8rOJ29sLD2PBMvotY6CN8_nmeyWn7hVkBT4_lolUzGAuYCatAxTnT0cEdbYU6Z1GeEUspSJQgiJSg4DSNIYioXL3OxUUL5rDATQEf1rhqyhtmUVPxuMGmJJBODNLgwSwyLGo_5rbcEVtjXO4ut2B1QmDmFU0DNAWWfHknQtk1au1qlOgv6rmaMMoeQoOaAeOnxLyw6E7SgAx83-O0k1fZNR9ZLQe4JCJom-gnprNciOne2uSxb98_Fzyg8cLfXd22_q_Ypq8mq7jWhHvc6nOgRfGKQLCDtn5ymvY0tU8l0pTWDL_Y0EleLizSsrA",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Amoxicillin\",\r\n    \"genericName\": \"Amoxicillin\",\r\n    \"manufacturer\": \"XYZ Pharma\",\r\n    \"category\": \"Antibiotic\",\r\n    \"dosage\": \"Oral\",\r\n    \"form\": \"Capsule\",\r\n    \"strength\": \"250mg\",\r\n    \"minStockLevel\": 15,\r\n    \"description\": \"Used to treat bacterial infections\",\r\n    \"sideEffects\": [\"Diarrhea\", \"Allergy\"],\r\n    \"contraindications\": [\"Penicillin allergy\"],\r\n    \"prescriptionRequired\": true,\r\n    \"status\": \"ACTIVE\"\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/medicines",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "medicines"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Batches",
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {
+          "content-type": true
+        }
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjczMmNhOTY3MTNiMWRkMTcyMzg1MDg0Y2U5ZjQzODFhZDAwY2VjZTQiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiU2FtYW4gQ2hhbmRhbmEiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vc2tpbi1maXJ0cyIsImF1ZCI6InNraW4tZmlydHMiLCJhdXRoX3RpbWUiOjE3NjUwOTQwNzksInVzZXJfaWQiOiJtMEVmdE1XSHJjUVhxNUFManVXQVk4aHBNVjQyIiwic3ViIjoibTBFZnRNV0hyY1FYcTVBTGp1V0FZOGhwTVY0MiIsImlhdCI6MTc3NDE3MTgzMiwiZXhwIjoxNzc0MTc1NDMyLCJlbWFpbCI6InNhbWFuQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJlbWFpbCI6WyJzYW1hbkBnbWFpbC5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJwYXNzd29yZCJ9fQ.5v7m1lyZ0LxAszPqarXP0EKufI8rOJ29sLD2PBMvotY6CN8_nmeyWn7hVkBT4_lolUzGAuYCatAxTnT0cEdbYU6Z1GeEUspSJQgiJSg4DSNIYioXL3OxUUL5rDATQEf1rhqyhtmUVPxuMGmJJBODNLgwSwyLGo_5rbcEVtjXO4ut2B1QmDmFU0DNAWWfHknQtk1au1qlOgv6rmaMMoeQoOaAeOnxLyw6E7SgAx83-O0k1fZNR9ZLQe4JCJom-gnprNciOne2uSxb98_Fzyg8cLfXd22_q_Ypq8mq7jWhHvc6nOgRfGKQLCDtn5ymvY0tU8l0pTWDL_Y0EleLizSsrA",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"medicineId\": \"MED-002\",\r\n    \"batchNumber\": \"AMX-B002\",\r\n    \"quantity\": 40,\r\n    \"expiryDate\": \"2026-08-01T00:00:00Z\",\r\n    \"buyingPrice\": 9.5,\r\n    \"sellingPrice\": 17.5,\r\n    \"status\": \"ACTIVE\"\r\n  }"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/batches",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "batches"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "billing Detuct",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjczMmNhOTY3MTNiMWRkMTcyMzg1MDg0Y2U5ZjQzODFhZDAwY2VjZTQiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiU2FtYW4gQ2hhbmRhbmEiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vc2tpbi1maXJ0cyIsImF1ZCI6InNraW4tZmlydHMiLCJhdXRoX3RpbWUiOjE3NjUwOTQwNzksInVzZXJfaWQiOiJtMEVmdE1XSHJjUVhxNUFManVXQVk4aHBNVjQyIiwic3ViIjoibTBFZnRNV0hyY1FYcTVBTGp1V0FZOGhwTVY0MiIsImlhdCI6MTc3NDE3MTgzMiwiZXhwIjoxNzc0MTc1NDMyLCJlbWFpbCI6InNhbWFuQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJlbWFpbCI6WyJzYW1hbkBnbWFpbC5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJwYXNzd29yZCJ9fQ.5v7m1lyZ0LxAszPqarXP0EKufI8rOJ29sLD2PBMvotY6CN8_nmeyWn7hVkBT4_lolUzGAuYCatAxTnT0cEdbYU6Z1GeEUspSJQgiJSg4DSNIYioXL3OxUUL5rDATQEf1rhqyhtmUVPxuMGmJJBODNLgwSwyLGo_5rbcEVtjXO4ut2B1QmDmFU0DNAWWfHknQtk1au1qlOgv6rmaMMoeQoOaAeOnxLyw6E7SgAx83-O0k1fZNR9ZLQe4JCJom-gnprNciOne2uSxb98_Fzyg8cLfXd22_q_Ypq8mq7jWhHvc6nOgRfGKQLCDtn5ymvY0tU8l0pTWDL_Y0EleLizSsrA",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"medicineId\": \"MED-001\",\r\n  \"quantity\": 60\r\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/billing/deduct",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "billing",
+            "deduct"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "appointments id running",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:3000/appointments/running/doctorId?doctorId=DOC-002&date=2026-04-11",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "appointments",
+            "running",
+            "doctorId"
+          ],
+          "query": [
+            {
+              "key": "doctorId",
+              "value": "DOC-002"
+            },
+            {
+              "key": "date",
+              "value": "2026-04-11"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "register patient",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"firebaseUid\": \"Testing00012\",\r\n  \"name\": \"Nadil Dinsara\",\r\n  \"email\": \"nadil@example.com\",\r\n  \"phoneNumber\": \"0771234567\"\r\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/register/patient",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "register",
+            "patient"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "register admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"firebaseUid\": \"Testing0002\",\r\n  \"name\": \"Nadil Fernando\",\r\n  \"email\": \"nadil@example.com\",\r\n  \"phoneNumber\": \"0771234567\"\r\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/register/admin",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "register",
+            "admin"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Find role for portal",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"firebaseUid\": \"Testing0002\",\r\n  \"name\": \"Nadil Fernando\",\r\n  \"email\": \"nadil@example.com\",\r\n  \"phoneNumber\": \"0771234567\"\r\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/role/admin?firebaseUid=Testing0002",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "role",
+            "admin"
+          ],
+          "query": [
+            {
+              "key": "firebaseUid",
+              "value": "Testing0002",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Find role for mobile",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"firebaseUid\": \"Testing0002\",\r\n  \"name\": \"Nadil Fernando\",\r\n  \"email\": \"nadil@example.com\",\r\n  \"phoneNumber\": \"0771234567\"\r\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/role/mobile?firebaseUid=oUTllPRCeeNiwEXKEhtTlSOZu4w1",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "role",
+            "mobile"
+          ],
+          "query": [
+            {
+              "key": "firebaseUid",
+              "value": "oUTllPRCeeNiwEXKEhtTlSOZu4w1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "findAll appointments patient",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:3000/findAll/appointments/patient?patientId=oUTllPRCeeNiwEXKEhtTlSOZu4w1&page=&limit",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "findAll",
+            "appointments",
+            "patient"
+          ],
+          "query": [
+            {
+              "key": "patientId",
+              "value": "oUTllPRCeeNiwEXKEhtTlSOZu4w1"
+            },
+            {
+              "key": "page",
+              "value": ""
+            },
+            {
+              "key": "limit",
+              "value": null
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create doctor weekly schedule",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"doctorId\": \"DOC-002\",\r\n  \"daysOfWeek\": [1, 3, 5],\r\n  \"defaultStartTime\": \"09:00\",\r\n  \"isActive\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/doctor-weekly-schedule",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "doctor-weekly-schedule"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create doctor availability",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"doctorId\": \"DOC-002\",\r\n  \"date\": \"2026-03-26\",\r\n  \"isAvailable\": true,\r\n  \"estimatedStartTime\": \"09:45\",\r\n  \"maxPatients\": 20,\r\n  \"notes\": \"Doctor will arrive late due to surgery\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/doctor-availability",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "doctor-availability"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get simple doctor-weekly-schedule",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"doctorId\": \"DOC-002\",\r\n  \"date\": \"2026-03-26\",\r\n  \"isAvailable\": true,\r\n  \"estimatedStartTime\": \"09:45\",\r\n  \"maxPatients\": 20,\r\n  \"notes\": \"Doctor will arrive late due to surgery\"\r\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/doctor-weekly-schedule?doctorId=DOC-002",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "doctor-weekly-schedule"
+          ],
+          "query": [
+            {
+              "key": "doctorId",
+              "value": "DOC-002",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get real week dates",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"doctorId\": \"DOC-002\",\r\n  \"date\": \"2026-03-26\",\r\n  \"isAvailable\": true,\r\n  \"estimatedStartTime\": \"09:45\",\r\n  \"maxPatients\": 20,\r\n  \"notes\": \"Doctor will arrive late due to surgery\"\r\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/doctor-weekly-schedule/available-dates?doctorId=DOC-002",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "doctor-weekly-schedule",
+            "available-dates"
+          ],
+          "query": [
+            {
+              "key": "doctorId",
+              "value": "DOC-002"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "find doctor-availability by docId & date",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"doctorId\": \"DOC-002\",\r\n  \"date\": \"2026-03-26\",\r\n  \"isAvailable\": true,\r\n  \"estimatedStartTime\": \"09:45\",\r\n  \"maxPatients\": 20,\r\n  \"notes\": \"Doctor will arrive late due to surgery\"\r\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:3000/doctor-availability/check?doctorId=DOC-002&date=2026-03-27",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "3000",
+          "path": [
+            "doctor-availability",
+            "check"
+          ],
+          "query": [
+            {
+              "key": "doctorId",
+              "value": "DOC-002"
+            },
+            {
+              "key": "date",
+              "value": "2026-03-27"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
